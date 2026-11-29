@@ -3,11 +3,216 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Project</title>
+    <title>CraftNow – DIY projects that fit your life</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!-- START BELOW -->
-     
+
+    <!--
+      SECTION INVENTORY (from my Assignment 4 Hi-Fi v2, top to bottom)
+      Header / Nav
+        → Hero
+        → 01 Preferences (project finder form)
+        → 02 Matching Projects
+        → 03 Project Guide
+        → Inspiration ("Make it your own")
+      Footer
+    -->
+
+    <!-- HEADER + NAVIGATION -->
+    <header class="site-header">
+      <a href="#" class="logo">CraftNow</a>
+
+      <!-- Mobile menu button. It doesn't do anything yet: JavaScript will open/close the nav later. -->
+      <button type="button" class="menu-button button button-secondary" aria-label="Open menu">Menu</button>
+
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#preferences">Find projects</a></li>
+          <!-- "#" = placeholder link, these pages don't exist yet -->
+          <li><a href="#">How it works</a></li>
+          <li><a href="#">Materials</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- HERO SECTION -->
+      <section class="hero" id="hero">
+        <p class="eyebrow">A little time for yourself</p>
+        <h1>Make the thing you actually want.</h1>
+        <p>Find beautiful DIY projects that fit your time, budget, and experience.</p>
+        <!-- This jumps down to the form, so it's a link (<a>) styled like a button -->
+        <a href="#preferences" class="button button-primary">Set My Preferences</a>
+        <!-- Hero photo will go here in a later assignment -->
+      </section>
+
+      <!-- 01 PREFERENCES SECTION (project finder form) -->
+      <section class="preferences" id="preferences">
+        <p class="eyebrow">01 / Your preferences</p>
+        <h2>Make it realistic for you.</h2>
+        <p>Tell us what works for you today.</p>
+
+        <form class="finder-form">
+
+          <!-- Single choice: radio buttons that share the same "name" -->
+          <fieldset>
+            <legend>How much time do you have?</legend>
+            <label><input type="radio" name="time" value="30"> 30 min</label>
+            <label><input type="radio" name="time" value="60" checked> 60 min</label>
+            <label><input type="radio" name="time" value="120"> 120 min</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Maximum budget</legend>
+            <label><input type="radio" name="budget" value="10"> $10</label>
+            <label><input type="radio" name="budget" value="25" checked> $25</label>
+            <label><input type="radio" name="budget" value="50"> $50</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Experience level</legend>
+            <label><input type="radio" name="experience" value="first-time"> First time</label>
+            <label><input type="radio" name="experience" value="beginner" checked> Beginner</label>
+            <label><input type="radio" name="experience" value="experienced"> Experienced</label>
+          </fieldset>
+
+          <!-- Multiple choice: checkboxes -->
+          <fieldset>
+            <legend>What do you already have?</legend>
+            <p class="helper">Select all that apply</p>
+            <label><input type="checkbox" name="materials" value="beads" checked> Beads</label>
+            <label><input type="checkbox" name="materials" value="cord" checked> Cord</label>
+            <label><input type="checkbox" name="materials" value="fabric"> Fabric</label>
+            <label><input type="checkbox" name="materials" value="wire"> Wire</label>
+            <label><input type="checkbox" name="materials" value="fuse-beads"> Fuse beads</label>
+            <label><input type="checkbox" name="materials" value="none"> None yet</label>
+          </fieldset>
+
+          <button type="submit" class="button button-primary">Find My Projects</button>
+        </form>
+      </section>
+
+      <!-- 02 MATCHING PROJECTS SECTION -->
+      <section class="matches" id="matches">
+        <p class="eyebrow">02 / Your matches</p>
+        <h2>Projects that fit you.</h2>
+        <p>
+          3 projects · Up to 60 min · Up to $25 · Beginner
+          <a href="#preferences">Edit preferences</a>
+        </p>
+        <p class="note">Projects you can start right away come first.</p>
+
+        <!-- PROJECT CARD 1 -->
+        <article class="project-card">
+          <!-- Project photo will go here later -->
+          <p class="badge badge-ready">Ready now</p>
+          <h3>Colorful Beaded Bracelet</h3>
+          <p>20 min · Est. $5 · First time</p>
+          <p class="material-status">You have everything · $0 more</p>
+          <a href="#guide" class="button button-secondary">View Project</a>
+        </article>
+
+        <!-- PROJECT CARD 2 (this is the one shown in the guide below) -->
+        <article class="project-card is-viewing">
+          <!-- Project photo will go here later -->
+          <p class="badge badge-missing">2 items missing</p>
+          <p class="badge badge-viewing">Viewing below</p>
+          <h3>Pearl Phone Charm</h3>
+          <p>45 min · Est. $15 · Beginner</p>
+          <p class="material-status">Missing 2 supplies · Est. $6 more</p>
+          <a href="#guide" class="button button-secondary">Viewing guide ↓</a>
+        </article>
+
+        <!-- PROJECT CARD 3 -->
+        <article class="project-card">
+          <!-- Project photo will go here later -->
+          <p class="badge badge-missing">Needs supplies</p>
+          <h3>Pixel Art Coaster</h3>
+          <p>30 min · Est. $12 · First time</p>
+          <p class="material-status">Needs all supplies · Est. $12</p>
+          <a href="#guide" class="button button-secondary">View Project</a>
+        </article>
+      </section>
+
+      <!-- 03 PROJECT GUIDE SECTION -->
+      <section class="guide" id="guide">
+        <a href="#matches" class="back-link">← Back to matches</a>
+        <p class="eyebrow">03 / Your project guide</p>
+        <h2>Pearl Phone Charm</h2>
+        <!-- Project photo will go here later -->
+        <p class="project-meta">45 min · Est. $15 · Beginner</p>
+        <p>A simple, wearable wrist charm for your phone. Choose your own bead colors and make it yours.</p>
+
+        <!-- MATERIALS CARD -->
+        <div class="materials-card">
+          <h3>What you’ll need</h3>
+
+          <h4>You already have</h4>
+          <ul>
+            <li>Beads</li>
+            <li>Cord</li>
+          </ul>
+
+          <h4>You still need</h4>
+          <ul>
+            <li>Phone strap connector</li>
+            <li>Jump rings</li>
+          </ul>
+
+          <p class="total">Est. $6 more for missing supplies</p>
+          <button type="button" class="button button-primary">Get Missing Materials</button>
+        </div>
+
+        <!-- STEPS PANEL -->
+        <div class="steps-panel">
+          <h3>Make it in 3 steps</h3>
+          <ol>
+            <li>Cut the cord to your desired length.</li>
+            <li>Thread beads in your favorite color order.</li>
+            <li>Secure the ends and attach the phone strap connector.</li>
+          </ol>
+          <button type="button" class="button button-secondary">Start Project</button>
+        </div>
+      </section>
+
+      <!-- INSPIRATION SECTION -->
+      <section class="inspiration" id="inspiration">
+        <h2>Make it your own.</h2>
+        <p>Still looking? Try a different style or another technique.</p>
+
+        <article class="idea-card">
+          <!-- Photo will go here later -->
+          <h3>Play with color</h3>
+          <p>Try a different bead palette.</p>
+          <a href="#">See color ideas →</a>
+        </article>
+
+        <article class="idea-card">
+          <!-- Photo will go here later -->
+          <h3>Try pixel art</h3>
+          <p>Explore a new craft technique.</p>
+          <a href="#">Browse pixel art projects →</a>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p class="footer-logo">CraftNow</p>
+      <p>Make something worth keeping.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#preferences">Explore Projects</a></li>
+        </ul>
+      </nav>
+    </footer>
+
   </body>
 </html>

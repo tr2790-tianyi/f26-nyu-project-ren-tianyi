@@ -8,3 +8,257 @@
 }
 
 /* START BELOW */
+/* ===== DESIGN TOKENS (from my Style Tile) =====
+   CSS custom properties: define a value once, reuse it with var(--name). */
+:root {
+  /* Colors */
+  --color-primary: #00A878;
+  --color-accent: #F3C178;
+  --color-text: #0B0500;
+  --color-background: #FAF9F5;
+  --color-surface: #FFFFFF;
+  --color-border: #68655F;
+  --color-soft: #D8F1A0;
+  --color-border-light: #E6E3DC;
+
+  /* Spacing: multiples of my 8px base unit */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+
+  /* Corner radius */
+  --radius-input: 8px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+}
+
+/* ===== BASE TEXT ===== */
+body {
+  font-family: Helvetica, Arial, sans-serif; /* Arial is the fallback on Windows */
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1 {
+  font-size: 40px;   /* H1 Mobile. Desktop (56px) comes later with media queries */
+  line-height: 56px;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+h4 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  margin-top: var(--space-2);
+}
+
+p {
+  margin-bottom: var(--space-2);
+}
+
+a {
+  color: var(--color-text);
+}
+
+/* Small uppercase label above headings, e.g. "01 / YOUR PREFERENCES" */
+.eyebrow {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+/* ===== HEADER + NAV ===== */
+.site-header {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Put nav links side by side without Flexbox */
+.site-header nav ul,
+.site-footer nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.site-header nav li,
+.site-footer nav li {
+  display: inline-block;
+  margin-right: var(--space-3);
+  padding: 12px 0; /* 12 + 24 line-height + 12 = 48px tap target */
+}
+
+/* ===== SECTIONS (visible boundaries) ===== */
+main section {
+  padding: var(--space-6) var(--space-2);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.preferences {
+  background-color: var(--color-surface);
+}
+
+/* ===== FORM ===== */
+.finder-form fieldset {
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-input);
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.finder-form legend {
+  font-weight: 700;
+  padding: 0 var(--space-1);
+}
+
+.helper {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-border);
+  margin-bottom: var(--space-1);
+}
+
+/* Each option looks like a simple chip: 11 + 24 + 11 + 2px border = 48px tall */
+.finder-form label {
+  display: inline-block;
+  padding: 11px 16px;
+  margin: 0 var(--space-1) var(--space-1) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+/* ===== BUTTONS ===== */
+.button {
+  display: inline-block;
+  padding: 12px 24px;          /* 12 + 24 + 12 = 48px tall */
+  border-radius: 999px;        /* pill shape */
+  font-family: inherit;        /* <button> doesn't inherit the page font by default */
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text);    /* dark text on green: about 6.7:1 contrast */
+  border: none;
+}
+
+.button-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  padding: 11px 23px;          /* 1px smaller to make room for the border */
+}
+
+/* ===== CARDS & PANELS ===== */
+.project-card,
+.materials-card,
+.idea-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+  padding: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+/* The card whose guide is shown below */
+.project-card.is-viewing {
+  border: 2px solid var(--color-text);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-ready {
+  background-color: var(--color-soft);
+}
+
+.badge-missing {
+  background-color: var(--color-accent);
+}
+
+.badge-viewing {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-text);
+}
+
+.material-status {
+  color: var(--color-border);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+}
+
+.guide ul {
+  list-style: disc;
+  padding-left: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.steps-panel {
+  background-color: var(--color-soft);
+  border-radius: var(--radius-panel);
+  padding: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.steps-panel ol {
+  list-style: decimal;
+  padding-left: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background-color: var(--color-soft);
+  padding: var(--space-4) var(--space-2);
+}
+
+.footer-logo {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
