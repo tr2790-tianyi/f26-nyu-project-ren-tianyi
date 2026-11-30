@@ -565,3 +565,32 @@ img {
   }
 }
 
+/* ===== LIVE MATCH COUNT (Assignment 10) =====
+   find-row: flex — the live count and the button sit side by side and wrap on small screens */
+.find-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.match-preview {
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+/* The button is inside .find-row now, so it no longer needs its own grid placement */
+.find-row .find-button {
+  align-self: center;
+  margin-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .find-row {
+    grid-area: submit;
+    justify-self: end;
+    align-self: end;
+    justify-content: flex-end;
+    margin-bottom: var(--space-1); /* lines up with the bottom row of chips */
+  }
+}

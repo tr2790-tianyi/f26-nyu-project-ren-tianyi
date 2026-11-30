@@ -3,6 +3,7 @@
 // Assignment 6: project data array
 // Assignment 8: state + click handler
 // Assignment 9: render() draws the project list from the state
+// Assignment 10: "change" event on the form + functions that answer questions
 // =========================================================
 
 console.log("script.js is connected");
@@ -11,8 +12,8 @@ console.log("script.js is connected");
 // ---------- 1. DATA ----------
 // Each object is one DIY project. Times and costs are sample
 // estimates for the course project, not verified real data.
-// Every project here is beginner-friendly. Time and budget are
-// filtered by the user's choices (see STATE below).
+// Most projects are beginner-friendly; one is for experienced makers.
+// Time, budget and experience are filtered by the user's choices (see STATE below).
 // Projects you can start right away come first.
 //
 // materialStatus:
@@ -63,6 +64,17 @@ const projects = [
     materialStatus: "missing",
     missingCount: 1,
     missingCost: 3
+  },
+  {
+    id: "wire-wrapped-pendant",
+    title: "Wire-Wrapped Crystal Pendant",
+    category: "Beaded jewelry",
+    timeMinutes: 45,
+    estimatedCost: 18,
+    difficulty: "Experienced",
+    materialStatus: "missing",
+    missingCount: 2,
+    missingCost: 15
   },
   {
     id: "beaded-coin-pouch",
@@ -146,17 +158,52 @@ let maxMinutes = 60;
 // maxBudget: users only want projects they can afford right now
 let maxBudget = 25;
 
+// experienceLevel: users should only see projects they have the skills to finish
+let experienceLevel = "beginner";
+
 
 // ---------- 3. PAGE ELEMENTS (found once) ----------
 const projectList = document.getElementById("project-list");
 const projectCount = document.getElementById("project-count");
 const timeSummary = document.getElementById("time-summary");
 const budgetSummary = document.getElementById("budget-summary");
+const experienceSummary = document.getElementById("experience-summary");
+const matchPreview = document.getElementById("match-preview");
+const finderForm = document.getElementById("finder-form");
 const findButton = document.getElementById("find-button");
 const matchesSection = document.getElementById("matches");
 
 
-// ---------- 4. HELPER FUNCTIONS ----------
+// How each experience level is written on the page
+const experienceLabels = {
+  "first-time": "First time",
+  "beginner": "Beginner",
+  "experienced": "Experienced"
+};
+
+
+// ---------- 4. FUNCTIONS THAT ANSWER A QUESTION ----------
+// fitsExperience: can someone at the chosen experience level make this project? Returns true or false.
+function fitsExperience(project) {
+  if (experienceLevel === "experienced") {
+    return true; // experienced makers can do every project
+  }
+  if (experienceLevel === "beginner") {
+    return project.difficulty === "First time" || project.difficulty === "Beginner";
+  }
+  // experienceLevel is "first-time": only the easiest projects
+  return project.difficulty === "First time";
+}
+
+// fitsUser: does this project fit the user's time, budget AND experience? Returns true or false.
+function fitsUser(project) {
+  return project.timeMinutes <= maxMinutes &&
+         project.estimatedCost <= maxBudget &&
+         fitsExperience(project);
+}
+
+
+// ---------- 5. HELPER FUNCTIONS FOR DRAWING ----------
 // Turns a project's material info into the text and class
 // for its badge and its "material status" line.
 function getMaterialInfo(project) {
@@ -252,8 +299,8 @@ function createProjectCard(project) {
 }
 
 
-// ---------- 5. RENDER ----------
-// render: draws the project cards that fit the time and budget, plus the summary line
+// ---------- 6. RENDER ----------
+// render: draws the project cards that fit the user's choices, plus the summary line and live count
 function render() {
   // 1. Clear the old cards, so nothing is added twice
   projectList.innerHTML = "";
@@ -261,8 +308,8 @@ function render() {
   // 2. Loop over the projects, and decide what to do with each one
   let shown = 0;
   projects.forEach(function (project) {
-    // The if reads the state: only draw projects that fit BOTH the time and the budget
-    if (project.timeMinutes <= maxMinutes && project.estimatedCost <= maxBudget) {
+    // The if uses fitsUser()'s answer: only draw projects that fit all three choices
+    if (fitsUser(project)) {
       projectList.appendChild(createProjectCard(project));
       shown = shown + 1;
     }
@@ -272,29 +319,47 @@ function render() {
   projectCount.textContent = "Showing " + shown + " of " + projects.length;
   timeSummary.textContent = maxMinutes;
   budgetSummary.textContent = maxBudget;
+  experienceSummary.textContent = experienceLabels[experienceLevel];
+
+  // Live count next to the button: "1 project matches" vs "6 projects match"
+  if (shown === 1) {
+    matchPreview.textContent = "1 project matches your choices";
+  } else {
+    matchPreview.textContent = shown + " projects match your choices";
+  }
 }
 
 
-// ---------- 6. USER ACTION: "Find My Projects" ----------
-// The handler only changes the state, then calls render()
-findButton.addEventListener("click", function () {
-  // Read which options are selected right now
-  const checkedTime = document.querySelector('input[name="time"]:checked');
-  const checkedBudget = document.querySelector('input[name="budget"]:checked');
+// ---------- 7. USER ACTION: picking an option ----------
+// One listener on the whole form. "change" fires every time the user picks a different option
+// (with the mouse, or with the arrow keys on the keyboard).
+finderForm.addEventListener("change", function (event) {
+  // event.target is the exact radio button the user just picked
+  const choice = event.target;
+  console.log("changed:", choice.name, choice.value);
 
-  // Change the state (Number() turns the text "30" into the number 30)
-  maxMinutes = Number(checkedTime.value);
-  maxBudget = Number(checkedBudget.value);
-  console.log("maxMinutes:", maxMinutes, "maxBudget:", maxBudget);
+  // Change the state that matches the question the user answered
+  if (choice.name === "time") {
+    maxMinutes = Number(choice.value);
+  } else if (choice.name === "budget") {
+    maxBudget = Number(choice.value);
+  } else if (choice.name === "experience") {
+    experienceLevel = choice.value;
+  }
 
   // Redraw the page from the new state
   render();
+});
 
-  // This doesn't draw anything: it only scrolls so the user can see the new results
+
+// ---------- 8. USER ACTION: "Find My Projects" ----------
+// The results are already up to date, so the button only scrolls down to them.
+// It doesn't draw anything.
+findButton.addEventListener("click", function () {
   matchesSection.scrollIntoView({ behavior: "smooth" });
 });
 
 
-// ---------- 7. FIRST DRAW ----------
-// Draw the starting screen from the starting state (60 min, $25)
+// ---------- 9. FIRST DRAW ----------
+// Draw the starting screen from the starting state (60 min, $25, beginner)
 render();

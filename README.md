@@ -12,19 +12,45 @@ Add a new entry at the top each week.
 ### Week 10 — November 30, 2026
 
 **Event Plan**
+
 - **User story:** As a beginner crafter, I want the project list to update as soon as I change my time, budget or experience level, so that I can quickly see how each choice changes what I'm able to make.
 - **The event:** `change` on the preferences form (`#finder-form`). One listener catches every radio button. It fits because the user is picking one option from a set, and `change` fires right when the choice changes, with the mouse or the arrow keys.
 - **State:** My Week 9 state, `maxMinutes` (starts at 60) and `maxBudget` (starts at 25), plus a new one, `experienceLevel`, which starts at `"beginner"`.
 - **My function:** `fitsExperience(project)` answers "can someone at the chosen experience level make this project?" It takes one project and returns `true` or `false`. `fitsUser(project)` answers "does this project fit the time, the budget AND the experience level?" `render()` uses its answer in the `if`.
 
 **What changed:**
-**Why redraw on every event:**
-**What was hard, and what I tried:**
+
+- Added a `change` event listener on the whole preferences form. The handler reads `event.target.name` and `event.target.value` to see which option the user picked, updates the matching state, and calls `render()`.
+- Added a new state, `experienceLevel`, so the experience question filters the projects too (one of my goals from Week 9).
+- Wrote two functions that answer a question: `fitsExperience(project)` and `fitsUser(project)`. Both return `true` or `false`, and the `if` inside `render()` now uses `fitsUser(project)`.
+- Added a live count next to the button ("6 projects match your choices"), worked out inside `render()`, so users see the result right away even though the cards are further down the page.
+- The "Find My Projects" button now only scrolls down to the results, because they're already up to date.
+- Added one Experienced project, so choosing "Experienced" actually shows something different.
+- The experience level in the summary line now comes from the state.
+
+**Why redraw on every event:** `render()` is the only place that draws the cards, the summary line and the live count, so calling it after every change keeps all three in sync with the state. If the handler changed the page itself, I would have to remember to update every part each time, and sooner or later one of them would be wrong. That's what happened last week, when the selected chips and the summary disagreed until the user clicked the button.
+
+**What was hard, and what I tried:** This week there were more small edits in different places: three changes in the HTML, a new block at the end of the CSS, and a new script. I used Cmd + F to find each line before replacing it, and checked the Console after each step, so it went more smoothly than in earlier weeks. The part I had to think about most was the event object. At first I wasn't sure what the difference was between `event` and `event.target`. Watching the Console print "changed: time 30" every time I picked an option helped me see that `event.target` is the exact radio button I clicked, and `.name` and `.value` tell me which question and which answer it was.
+
 **What happened when I tried to break it:**
-**What I learned or changed my mind about:**
-**Question for Joey:**
-**Next week's goal:**
-**AI use:**
+
+- At the start: 6 cards, "Showing 6 of 11 projects · Up to 60 min · Up to $25 · Beginner", and "6 projects match your choices".
+- In normal use: picking 30 min showed 4, adding $10 showed 3, and adding First time showed 2. Experienced + 120 min + $50 showed all 11.
+- At the limit: I switched the time quickly between 30, 60 and 120. When I stopped, the cards, the summary and the live count all matched the last option I picked.
+- Keyboard: I clicked 60 min and pressed the right arrow key. It moved to 120 min and the page updated, because arrow keys also fire `change`.
+- Does it agree with itself: every time, the selected chips, the summary line, the live count and the number of cards matched. This fixes the disagreement I found last week.
+- Something I didn't plan for: checking a material like Fabric also fires `change` (I saw it in the Console), but nothing happens because materials don't filter yet. And at 30 min, the Pearl Phone Charm card still disappears while its guide stays below.
+- No matches: the strictest combination (First time + 30 min + $10) still shows 2 projects, so my choices can't lead to an empty list. I skipped the "no matches" message for now.
+
+**What I learned or changed my mind about:** I learned that a function can answer a question. `fitsUser(project)` takes one project and gives back `true` or `false`, and `render()` just asks it, project by project. Testing it in the Console, like typing `fitsUser(projects[0])` and getting `true`, made functions feel less abstract, because I could check the answer before it reached the page. I also changed my mind about the "Find My Projects" button: I thought the page needed a button to update, but updating right when the user picks an option actually keeps everything in sync better.
+
+**Should the state survive a refresh?** No. Someone's free time and budget change from day to day, so I think each visit should start fresh with the default options.
+
+**Question for Joey:** Now that the results update as soon as an option changes, the "Find My Projects" button only scrolls down. Should I keep it, rename it (for example "See my matches"), or remove it?
+
+**Next week's goal:** Use the materials checkboxes to work out which projects are "Ready now" or missing items, and let users choose a project with "View Project" so the guide shows the project they picked. Leftover: make the Menu button open and close the nav on phones.
+
+**AI use:** I used Claude to help me choose the event, plan the state and functions, and write the JavaScript, and asked it to explain how the event object and the functions work. I pasted the code in myself, tested the functions in the Console, ran every test above in the browser, and checked for errors.
 
 ### Week 9
 

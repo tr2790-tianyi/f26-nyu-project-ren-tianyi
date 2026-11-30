@@ -60,7 +60,7 @@
         <h2>Make it realistic for you.</h2>
         <p>Tell us what works for you today.</p>
 
-        <form class="finder-form">
+        <form class="finder-form" id="finder-form">
 
           <!-- Single choice: radio buttons that share the same "name" -->
           <fieldset class="q-time">
@@ -96,7 +96,11 @@
             <label><input type="checkbox" name="materials" value="none"> None yet</label>
           </fieldset>
 
-          <button type="button" id="find-button" class="button button-primary find-button">Find My Projects</button>
+          <!-- Live count: render() updates it every time an option changes -->
+<div class="find-row">
+  <p id="match-preview" class="match-preview" aria-live="polite">6 projects match your choices</p>
+  <button type="button" id="find-button" class="button button-primary find-button">Find My Projects</button>
+</div>
         </form>
       </section>
 
@@ -105,7 +109,7 @@
         <p class="eyebrow">02 / Your matches</p>
         <h2>Projects that fit you.</h2>
         <p>
-          <span id="project-count">Showing 0 of 0</span> projects · Up to <span id="time-summary">60</span> min · Up to $<span id="budget-summary">25</span> · Beginner
+          <span id="project-count">Showing 0 of 0</span> projects · Up to <span id="time-summary">60</span> min · Up to $<span id="budget-summary">25</span> · <span id="experience-summary">Beginner</span>
           <a href="#preferences">Edit preferences</a>
         </p>
         <p class="note">Projects you can start right away come first.</p>
