@@ -32,14 +32,15 @@ Add a new entry at the top each week.
 Must-ship:
 - [ ] Publish the page on GitHub Pages
 - [ ] Work out each project's material status from the materials the user checks
-- [ ] Make "None yet" clear the other materials
+- [ ] Make "None yet" clear the other materials (user test, task 1)
 - [ ] Show projects the user can start right away first
-- [ ] "View Project" opens that project's guide (materials, extra cost, steps)
+ [ ] "View Project" opens that project's guide (materials, extra cost, steps) (user test, task 2)
 - [ ] If the chosen project no longer fits, the guide switches to one that does
 - [ ] Make the Menu button open and close the nav on phones
 - [ ] Fix dead links in the nav, the footer and the inspiration cards
 - [ ] Make "Get Missing Materials" do something (open a shopping search for the missing items)
 - [ ] Replace the "Start Project" button, which doesn't do anything
+- [ ] If the user already has everything, the guide says so and hides "Get Missing Materials" (user test, task 2)
 
 Nice to have:
 - [ ] Photos on the project cards and in every guide
@@ -47,6 +48,7 @@ Nice to have:
 Cut:
 - A real shop or material kits: out of scope for this course. The prototype opens a shopping search instead.
 - Community sharing and creator posts: a supporting story. The inspiration cards stay as context, labeled "coming soon".
+- A search box (suggested in my user test): with 11 projects, the filters already narrow things down, and searching by name first would bring back the outcome-first flow my instructor steered me away from in Assignment 3. I'd add it once there are a lot more projects.
 
 ### Week 10 
 
