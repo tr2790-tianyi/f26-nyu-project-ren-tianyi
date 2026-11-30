@@ -9,7 +9,46 @@ CraftNow helps beginner and casual crafters find DIY projects that fit their rea
 
 Add a new entry at the top each week.
 
-### Week 10 — November 30, 2026
+### Week 11 
+
+**Main user story:** As a beginner or casual craft hobbyist, I want to understand which projects fit my current time, budget, experience, and available materials so that I can choose something I am realistically able to complete instead of becoming overwhelmed or giving up before I start.
+**Live page:** https://tr2790-tianyi.github.io/f26-nyu-project-ren-tianyi/
+
+**Main story audit (acceptance criteria)**
+1. I can set my time, budget, experience and materials before I see any projects. ✅
+2. I only see projects that fit my time, budget and experience, with a count. ✅
+3. Each project shows its time, cost, difficulty and whether I have the materials. ⚠️ Material status is fixed in the data and doesn't change when I check materials.
+4. Projects I can start right away come first. ⚠️ The order is fixed in the data.
+5. A beginner with no materials can still use the site. ⚠️ "None yet" doesn't do anything.
+6. I can open a project and see what I have, what I still need, and the extra cost. ❌ The guide always shows the Pearl Phone Charm.
+
+**Test tasks**
+1. You have about 30 minutes and $10 tonight, and you've never made anything before. Find a project you could finish tonight.
+2. You already have beads and cord at home. Find a project you can start right now without buying anything.
+3. You want to make the Pearl Phone Charm. Find out what you still need to buy and about how much it will cost.
+
+**Punch list**
+
+Must-ship:
+- [ ] Publish the page on GitHub Pages
+- [ ] Work out each project's material status from the materials the user checks
+- [ ] Make "None yet" clear the other materials
+- [ ] Show projects the user can start right away first
+- [ ] "View Project" opens that project's guide (materials, extra cost, steps)
+- [ ] If the chosen project no longer fits, the guide switches to one that does
+- [ ] Make the Menu button open and close the nav on phones
+- [ ] Fix dead links in the nav, the footer and the inspiration cards
+- [ ] Make "Get Missing Materials" do something (open a shopping search for the missing items)
+- [ ] Replace the "Start Project" button, which doesn't do anything
+
+Nice to have:
+- [ ] Photos on the project cards and in every guide
+
+Cut:
+- A real shop or material kits: out of scope for this course. The prototype opens a shopping search instead.
+- Community sharing and creator posts: a supporting story. The inspiration cards stay as context, labeled "coming soon".
+
+### Week 10 
 
 **Event Plan**
 
