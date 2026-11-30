@@ -9,9 +9,10 @@ CraftNow helps beginner and casual crafters find DIY projects that fit their rea
 
 Add a new entry at the top each week.
 
-### Week 9 
+### Week 9
 
 **Render Plan**
+
 - **User story:** As a beginner crafter with limited time and money, I want to see only the projects that fit both my time and my budget today, so that I don't get excited about a project I can't afford or finish.
 - **State:** `maxMinutes` (starts at 60) and `maxBudget` (starts at 25), matching the options that are selected when the page loads.
 - **What changes it:** Clicking "Find My Projects" sets `maxMinutes` to the selected time (30, 60 or 120) and `maxBudget` to the selected budget (10, 25 or 50).
@@ -20,13 +21,36 @@ Add a new entry at the top each week.
 - **What else render() works out:** The summary line, for example "Showing 6 of 10 projects · Up to 60 min · Up to $25".
 
 **What changed:**
-**Patching vs. rendering:**
+
+- Replaced last week's `showMatchingProjects()` with `render()`. It clears the list, then rebuilds only the cards that fit.
+- Moved the card-building code into `createProjectCard(project)`, which `render()` calls for each project that fits.
+- Added a second state, `maxBudget`, so the budget question filters too (one of my goals from Week 8).
+- Added two projects over $25, so choosing $50 actually shows more.
+- The summary line now says "Showing X of 10", and the time and budget in it also come from the state.
+- The click handler only reads the form, changes the state, and calls `render()`. `render()` is also called once when the page loads.
+- Removed the `.is-hidden` CSS rule, because cards that don't fit are no longer drawn at all.
+
+**Patching vs. rendering:** Last week, the cards were built once and the click handler patched the page: it hid or showed cards and updated the count as separate steps. This week, clicking only changes `maxMinutes` and `maxBudget`, and `render()` redraws the whole list and the summary from that state. Because the cards and the count come from the same loop, they can't disagree.
+
 **What was hard, and what I tried:**
-**What happened when I tried to break it:**
+This week went more smoothly than last week. I was already used to finding the right line with Cmd + F, doing a hard refresh, and checking the Console after every change, so I didn't get stuck on the editing part as much. The harder part was the idea itself: at first I didn't really get why we would delete all the cards and draw them again, instead of just hiding the ones that don't fit like last week. I went through the comments in `render()` step by step (clear the list → loop → check the if → draw the card → update the summary), and once I tested it by clicking many times, it made sense.
+
 **What I learned or changed my mind about:**
-**Question for Joey:**
-**Next week's goal:**
-**AI use:**
+I learned the difference between patching and rendering. Last week, each click changed several parts of the page separately, so they could easily get out of sync. Now the whole list and the count are drawn from the state in one place, so clicking ten times gives the same result as clicking once, and the count always matches the cards on screen. I also learned that `&&` means both conditions have to be true, which is how I combined time and budget in one `if`.
+
+**What happened when I tried to break it:**
+
+- At the start: 6 cards and "Showing 6 of 10 projects · Up to 60 min · Up to $25", which matches the starting state.
+- In normal use: 30 min + $10 showed 3 cards, 120 min + $50 showed all 10, 60 min + $50 showed 7, and 120 min + $25 showed 8.
+- At the limit: I picked 30 min and $10 and clicked "Find My Projects" more than ten times. I still saw 3 cards and "Showing 3 of 10", with no duplicates, because `render()` clears the list first.
+- Does it agree with itself: every time, the number in "Showing X of 10" matched the cards I counted on screen.
+- An order I didn't plan for: if I change the options but don't click the button, the chips show my new choice, but the summary still shows the old values until I click. Also, at 30 min the Pearl Phone Charm card disappears but its guide still shows below. I found this last week and haven't fixed it yet.
+
+**Question for Joey:** Should the cards update as soon as the user picks an option, instead of waiting for "Find My Projects"? Right now the selected chips and the summary can disagree until the button is clicked.
+
+**Next week's goal:** Make the experience level filter the projects too, and let users choose a project with "View Project" so the guide shows the project they picked. Leftover: make the Menu button open and close the nav on phones.
+
+**AI use:** I used Claude to help me plan the render pattern and write the JavaScript, and asked it to explain how `render()` works. I pasted the code in myself, ran every test above in the browser, and checked the Console for errors.
 
 ### Week 8
 
