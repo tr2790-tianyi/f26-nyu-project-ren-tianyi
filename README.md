@@ -9,6 +9,23 @@ CraftNow helps beginner and casual crafters find DIY projects that fit their rea
 
 Add a new entry at the top each week.
 
+### Week 10 — November 30, 2026
+
+**Event Plan**
+- **User story:** As a beginner crafter, I want the project list to update as soon as I change my time, budget or experience level, so that I can quickly see how each choice changes what I'm able to make.
+- **The event:** `change` on the preferences form (`#finder-form`). One listener catches every radio button. It fits because the user is picking one option from a set, and `change` fires right when the choice changes, with the mouse or the arrow keys.
+- **State:** My Week 9 state, `maxMinutes` (starts at 60) and `maxBudget` (starts at 25), plus a new one, `experienceLevel`, which starts at `"beginner"`.
+- **My function:** `fitsExperience(project)` answers "can someone at the chosen experience level make this project?" It takes one project and returns `true` or `false`. `fitsUser(project)` answers "does this project fit the time, the budget AND the experience level?" `render()` uses its answer in the `if`.
+
+**What changed:**
+**Why redraw on every event:**
+**What was hard, and what I tried:**
+**What happened when I tried to break it:**
+**What I learned or changed my mind about:**
+**Question for Joey:**
+**Next week's goal:**
+**AI use:**
+
 ### Week 9
 
 **Render Plan**
