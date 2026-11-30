@@ -1,7 +1,8 @@
 // =========================================================
 // CraftNow – script.js
-// Assignment 6: build the project cards from a data array
-// Assignment 8: filter the cards by the time the user has
+// Assignment 6: project data array
+// Assignment 8: state + click handler
+// Assignment 9: render() draws the project list from the state
 // =========================================================
 
 console.log("script.js is connected");
@@ -10,8 +11,8 @@ console.log("script.js is connected");
 // ---------- 1. DATA ----------
 // Each object is one DIY project. Times and costs are sample
 // estimates for the course project, not verified real data.
-// Every project here fits "up to $25" and a beginner level.
-// Time is filtered by the user's choice (see STATE below).
+// Every project here is beginner-friendly. Time and budget are
+// filtered by the user's choices (see STATE below).
 // Projects you can start right away come first.
 //
 // materialStatus:
@@ -106,6 +107,28 @@ const projects = [
     materialStatus: "needs",
     missingCount: 2,
     missingCost: 14
+  },
+  {
+    id: "embroidery-hoop-art",
+    title: "Mini Embroidery Hoop Art",
+    category: "Home decor",
+    timeMinutes: 60,
+    estimatedCost: 28,
+    difficulty: "Beginner",
+    materialStatus: "needs",
+    missingCount: 3,
+    missingCost: 28
+  },
+  {
+    id: "leather-card-wallet",
+    title: "Leather Card Wallet",
+    category: "Card holders",
+    timeMinutes: 90,
+    estimatedCost: 32,
+    difficulty: "Beginner",
+    materialStatus: "needs",
+    missingCount: 3,
+    missingCost: 32
   }
 ];
 
@@ -117,11 +140,23 @@ console.log("Projects:", projects);
 
 
 // ---------- 2. STATE ----------
-// maxMinutes: users only want to see projects that fit the time they have today
+// maxMinutes: users only want projects that fit the time they have today
 let maxMinutes = 60;
 
+// maxBudget: users only want projects they can afford right now
+let maxBudget = 25;
 
-// ---------- 3. HELPER FUNCTION ----------
+
+// ---------- 3. PAGE ELEMENTS (found once) ----------
+const projectList = document.getElementById("project-list");
+const projectCount = document.getElementById("project-count");
+const timeSummary = document.getElementById("time-summary");
+const budgetSummary = document.getElementById("budget-summary");
+const findButton = document.getElementById("find-button");
+const matchesSection = document.getElementById("matches");
+
+
+// ---------- 4. HELPER FUNCTIONS ----------
 // Turns a project's material info into the text and class
 // for its badge and its "material status" line.
 function getMaterialInfo(project) {
@@ -154,13 +189,9 @@ function getMaterialInfo(project) {
   };
 }
 
-
-// ---------- 4. BUILD THE CARDS (runs once) ----------
-// Get the empty container from index.html
-const projectList = document.getElementById("project-list");
-
-// Loop through every project and create one card for each
-projects.forEach(function (project) {
+// Builds one project card (the same card as Assignment 6) and gives it back.
+// render() calls this for every project that should be on screen.
+function createProjectCard(project) {
   const materialInfo = getMaterialInfo(project);
   const isViewing = project.id === viewingProjectId;
 
@@ -170,10 +201,6 @@ projects.forEach(function (project) {
   if (isViewing) {
     card.classList.add("is-viewing");
   }
-
-  // Remember how long this project takes, so the filter can read it later
-  // (this adds data-minutes="20" to the card's HTML)
-  card.dataset.minutes = project.timeMinutes;
 
   // Badge row: <div class="badge-row"> holds one or two badges side by side
   const badgeRow = document.createElement("div");
@@ -221,55 +248,53 @@ projects.forEach(function (project) {
   }
   card.appendChild(button);
 
-  // Put the finished card into the container
-  projectList.appendChild(card);
-});
+  return card;
+}
 
 
-// ---------- 5. UPDATE THE PAGE FROM THE STATE ----------
-const projectCount = document.getElementById("project-count");
-const timeSummary = document.getElementById("time-summary");
+// ---------- 5. RENDER ----------
+// render: draws the project cards that fit the time and budget, plus the summary line
+function render() {
+  // 1. Clear the old cards, so nothing is added twice
+  projectList.innerHTML = "";
 
-// Shows the cards that fit in maxMinutes and hides the rest
-function showMatchingProjects() {
-  const cards = document.querySelectorAll(".project-card");
-  let visibleCount = 0;
-
-  cards.forEach(function (card) {
-    const minutes = Number(card.dataset.minutes);
-
-    // The if/else reads the state and decides what the user sees
-    if (minutes <= maxMinutes) {
-      card.classList.remove("is-hidden");
-      visibleCount = visibleCount + 1;
-    } else {
-      card.classList.add("is-hidden");
+  // 2. Loop over the projects, and decide what to do with each one
+  let shown = 0;
+  projects.forEach(function (project) {
+    // The if reads the state: only draw projects that fit BOTH the time and the budget
+    if (project.timeMinutes <= maxMinutes && project.estimatedCost <= maxBudget) {
+      projectList.appendChild(createProjectCard(project));
+      shown = shown + 1;
     }
   });
 
-  // Update the summary line: "4 projects · Up to 30 min ..."
-  projectCount.textContent = visibleCount;
+  // 3. Work out everything else the user sees, from the state
+  projectCount.textContent = "Showing " + shown + " of " + projects.length;
   timeSummary.textContent = maxMinutes;
+  budgetSummary.textContent = maxBudget;
 }
-
-// Run once at the start, so the page matches the starting value (60 min)
-showMatchingProjects();
 
 
 // ---------- 6. USER ACTION: "Find My Projects" ----------
-const findButton = document.getElementById("find-button");
-
+// The handler only changes the state, then calls render()
 findButton.addEventListener("click", function () {
-  // Read which time option is selected right now (30, 60 or 120)
+  // Read which options are selected right now
   const checkedTime = document.querySelector('input[name="time"]:checked');
+  const checkedBudget = document.querySelector('input[name="budget"]:checked');
 
-  // Change the state. The value is text ("30"), so Number() turns it into 30
+  // Change the state (Number() turns the text "30" into the number 30)
   maxMinutes = Number(checkedTime.value);
-  console.log("maxMinutes:", maxMinutes);
+  maxBudget = Number(checkedBudget.value);
+  console.log("maxMinutes:", maxMinutes, "maxBudget:", maxBudget);
 
-  // Update the page from the new state
-  showMatchingProjects();
+  // Redraw the page from the new state
+  render();
 
-  // Scroll down so the user can see the results change
-  document.getElementById("matches").scrollIntoView({ behavior: "smooth" });
+  // This doesn't draw anything: it only scrolls so the user can see the new results
+  matchesSection.scrollIntoView({ behavior: "smooth" });
 });
+
+
+// ---------- 7. FIRST DRAW ----------
+// Draw the starting screen from the starting state (60 min, $25)
+render();
