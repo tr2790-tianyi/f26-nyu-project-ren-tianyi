@@ -38,16 +38,20 @@
       </nav>
     </header>
 
-    <main>
+    <!-- PAGE SHELL: main is the page grid (see LAYOUT PLAN in style.css) -->
+    <main class="page">
 
       <!-- HERO SECTION -->
       <section class="hero" id="hero">
-        <p class="eyebrow">A little time for yourself</p>
-        <h1>Make the thing you actually want.</h1>
-        <p>Find beautiful DIY projects that fit your time, budget, and experience.</p>
-        <!-- This jumps down to the form, so it's a link (<a>) styled like a button -->
-        <a href="#preferences" class="button button-primary">Set My Preferences</a>
-        <!-- Hero photo will go here in a later assignment -->
+        <div class="hero-text">
+          <p class="eyebrow">A little time for yourself</p>
+          <h1>Make the thing you actually want.</h1>
+          <p>Find beautiful DIY projects that fit your time, budget, and experience.</p>
+          <!-- This jumps down to the form, so it's a link (<a>) styled like a button -->
+          <a href="#preferences" class="button button-primary">Set My Preferences</a>
+        </div>
+        <img class="hero-image" src="assets/images/hero.jpg"
+             alt="A woman making a beaded phone charm at a table with small bowls of beads">
       </section>
 
       <!-- 01 PREFERENCES SECTION (project finder form) -->
@@ -59,21 +63,21 @@
         <form class="finder-form">
 
           <!-- Single choice: radio buttons that share the same "name" -->
-          <fieldset>
+          <fieldset class="q-time">
             <legend>How much time do you have?</legend>
             <label><input type="radio" name="time" value="30"> 30 min</label>
             <label><input type="radio" name="time" value="60" checked> 60 min</label>
             <label><input type="radio" name="time" value="120"> 120 min</label>
           </fieldset>
 
-          <fieldset>
+          <fieldset class="q-budget">
             <legend>Maximum budget</legend>
             <label><input type="radio" name="budget" value="10"> $10</label>
             <label><input type="radio" name="budget" value="25" checked> $25</label>
             <label><input type="radio" name="budget" value="50"> $50</label>
           </fieldset>
 
-          <fieldset>
+          <fieldset class="q-experience">
             <legend>Experience level</legend>
             <label><input type="radio" name="experience" value="first-time"> First time</label>
             <label><input type="radio" name="experience" value="beginner" checked> Beginner</label>
@@ -81,7 +85,7 @@
           </fieldset>
 
           <!-- Multiple choice: checkboxes -->
-          <fieldset>
+          <fieldset class="q-materials">
             <legend>What do you already have?</legend>
             <p class="helper">Select all that apply</p>
             <label><input type="checkbox" name="materials" value="beads" checked> Beads</label>
@@ -92,7 +96,7 @@
             <label><input type="checkbox" name="materials" value="none"> None yet</label>
           </fieldset>
 
-          <button type="submit" class="button button-primary">Find My Projects</button>
+          <button type="submit" class="button button-primary find-button">Find My Projects</button>
         </form>
       </section>
 
@@ -114,31 +118,43 @@
 
       <!-- 03 PROJECT GUIDE SECTION -->
       <section class="guide" id="guide">
-        <a href="#matches" class="back-link">← Back to matches</a>
-        <p class="eyebrow">03 / Your project guide</p>
-        <h2>Pearl Phone Charm</h2>
-        <!-- Project photo will go here later -->
-        <p class="project-meta">45 min · Est. $15 · Beginner</p>
-        <p>A simple, wearable wrist charm for your phone. Choose your own bead colors and make it yours.</p>
+        <div class="guide-heading">
+          <a href="#matches" class="back-link">← Back to matches</a>
+          <p class="eyebrow">03 / Your project guide</p>
+          <h2>Pearl Phone Charm</h2>
+        </div>
 
-        <!-- MATERIALS CARD -->
-        <div class="materials-card">
-          <h3>What you’ll need</h3>
+        <img class="guide-image" src="assets/images/pearl-phone-charm.jpg"
+             alt="A pearl phone charm with small gold beads and a white cord">
 
-          <h4>You already have</h4>
-          <ul>
-            <li>Beads</li>
-            <li>Cord</li>
-          </ul>
+        <div class="guide-details">
+          <p class="project-meta">45 min · Est. $15 · Beginner</p>
+          <p>A simple, wearable wrist charm for your phone. Choose your own bead colors and make it yours.</p>
 
-          <h4>You still need</h4>
-          <ul>
-            <li>Phone strap connector</li>
-            <li>Jump rings</li>
-          </ul>
+          <!-- MATERIALS CARD -->
+          <div class="materials-card">
+            <h3>What you’ll need</h3>
 
-          <p class="total">Est. $6 more for missing supplies</p>
-          <button type="button" class="button button-primary">Get Missing Materials</button>
+            <div class="material-lists">
+              <div>
+                <h4>You already have</h4>
+                <ul>
+                  <li>Beads</li>
+                  <li>Cord</li>
+                </ul>
+              </div>
+              <div>
+                <h4>You still need</h4>
+                <ul>
+                  <li>Phone strap connector</li>
+                  <li>Jump rings</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="total">Est. $6 more for missing supplies</p>
+            <button type="button" class="button button-primary">Get Missing Materials</button>
+          </div>
         </div>
 
         <!-- STEPS PANEL -->
@@ -158,27 +174,33 @@
         <h2>Make it your own.</h2>
         <p>Still looking? Try a different style or another technique.</p>
 
-        <article class="idea-card">
-          <!-- Photo will go here later -->
-          <h3>Play with color</h3>
-          <p>Try a different bead palette.</p>
-          <a href="#">See color ideas →</a>
-        </article>
+        <div class="idea-list">
+          <article class="idea-card">
+            <img src="assets/images/idea-color.jpg"
+                 alt="A bracelet made of pearls and pale green glass beads">
+            <h3>Play with color</h3>
+            <p>Try a different bead palette.</p>
+            <a href="#">See color ideas →</a>
+          </article>
 
-        <article class="idea-card">
-          <!-- Photo will go here later -->
-          <h3>Try pixel art</h3>
-          <p>Explore a new craft technique.</p>
-          <a href="#">Browse pixel art projects →</a>
-        </article>
+          <article class="idea-card">
+            <img src="assets/images/idea-pixel-art.jpg"
+                 alt="A strawberry and a daisy made from colorful fuse beads">
+            <h3>Try pixel art</h3>
+            <p>Explore a new craft technique.</p>
+            <a href="#">Browse pixel art projects →</a>
+          </article>
+        </div>
       </section>
 
     </main>
 
     <!-- FOOTER -->
     <footer class="site-footer">
-      <p class="footer-logo">CraftNow</p>
-      <p>Make something worth keeping.</p>
+      <div class="footer-brand">
+        <p class="footer-logo">CraftNow</p>
+        <p>Make something worth keeping.</p>
+      </div>
       <nav aria-label="Footer">
         <ul>
           <li><a href="#">About</a></li>
