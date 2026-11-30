@@ -1,15 +1,18 @@
 // =========================================================
 // CraftNow – script.js
 // Assignment 6: build the project cards from a data array
+// Assignment 8: filter the cards by the time the user has
 // =========================================================
+
+console.log("script.js is connected");
 
 
 // ---------- 1. DATA ----------
 // Each object is one DIY project. Times and costs are sample
 // estimates for the course project, not verified real data.
-// For now the list is already filtered for the example preferences
-// (up to 60 min, up to $25, beginner, owns beads + cord), and
-// projects you can start right away come first.
+// Every project here fits "up to $25" and a beginner level.
+// Time is filtered by the user's choice (see STATE below).
+// Projects you can start right away come first.
 //
 // materialStatus:
 //   "ready"   = the user already has everything
@@ -61,6 +64,17 @@ const projects = [
     missingCost: 3
   },
   {
+    id: "beaded-coin-pouch",
+    title: "Beaded Coin Pouch",
+    category: "Sewing",
+    timeMinutes: 75,
+    estimatedCost: 12,
+    difficulty: "Beginner",
+    materialStatus: "missing",
+    missingCount: 2,
+    missingCost: 9
+  },
+  {
     id: "pixel-art-coaster",
     title: "Pixel Art Coaster",
     category: "Fuse beads",
@@ -81,6 +95,17 @@ const projects = [
     materialStatus: "needs",
     missingCount: 3,
     missingCost: 10
+  },
+  {
+    id: "macrame-plant-hanger",
+    title: "Macramé Plant Hanger",
+    category: "Home decor",
+    timeMinutes: 90,
+    estimatedCost: 14,
+    difficulty: "Beginner",
+    materialStatus: "needs",
+    missingCount: 2,
+    missingCost: 14
   }
 ];
 
@@ -91,7 +116,12 @@ const viewingProjectId = "pearl-phone-charm";
 console.log("Projects:", projects);
 
 
-// ---------- 2. HELPER FUNCTION ----------
+// ---------- 2. STATE ----------
+// maxMinutes: users only want to see projects that fit the time they have today
+let maxMinutes = 60;
+
+
+// ---------- 3. HELPER FUNCTION ----------
 // Turns a project's material info into the text and class
 // for its badge and its "material status" line.
 function getMaterialInfo(project) {
@@ -125,7 +155,7 @@ function getMaterialInfo(project) {
 }
 
 
-// ---------- 3. BUILD THE CARDS ----------
+// ---------- 4. BUILD THE CARDS (runs once) ----------
 // Get the empty container from index.html
 const projectList = document.getElementById("project-list");
 
@@ -140,6 +170,10 @@ projects.forEach(function (project) {
   if (isViewing) {
     card.classList.add("is-viewing");
   }
+
+  // Remember how long this project takes, so the filter can read it later
+  // (this adds data-minutes="20" to the card's HTML)
+  card.dataset.minutes = project.timeMinutes;
 
   // Badge row: <div class="badge-row"> holds one or two badges side by side
   const badgeRow = document.createElement("div");
@@ -192,7 +226,50 @@ projects.forEach(function (project) {
 });
 
 
-// ---------- 4. UPDATE THE PROJECT COUNT ----------
-// "6 projects · Up to 60 min ..." uses the real length of the array
+// ---------- 5. UPDATE THE PAGE FROM THE STATE ----------
 const projectCount = document.getElementById("project-count");
-projectCount.textContent = projects.length;
+const timeSummary = document.getElementById("time-summary");
+
+// Shows the cards that fit in maxMinutes and hides the rest
+function showMatchingProjects() {
+  const cards = document.querySelectorAll(".project-card");
+  let visibleCount = 0;
+
+  cards.forEach(function (card) {
+    const minutes = Number(card.dataset.minutes);
+
+    // The if/else reads the state and decides what the user sees
+    if (minutes <= maxMinutes) {
+      card.classList.remove("is-hidden");
+      visibleCount = visibleCount + 1;
+    } else {
+      card.classList.add("is-hidden");
+    }
+  });
+
+  // Update the summary line: "4 projects · Up to 30 min ..."
+  projectCount.textContent = visibleCount;
+  timeSummary.textContent = maxMinutes;
+}
+
+// Run once at the start, so the page matches the starting value (60 min)
+showMatchingProjects();
+
+
+// ---------- 6. USER ACTION: "Find My Projects" ----------
+const findButton = document.getElementById("find-button");
+
+findButton.addEventListener("click", function () {
+  // Read which time option is selected right now (30, 60 or 120)
+  const checkedTime = document.querySelector('input[name="time"]:checked');
+
+  // Change the state. The value is text ("30"), so Number() turns it into 30
+  maxMinutes = Number(checkedTime.value);
+  console.log("maxMinutes:", maxMinutes);
+
+  // Update the page from the new state
+  showMatchingProjects();
+
+  // Scroll down so the user can see the results change
+  document.getElementById("matches").scrollIntoView({ behavior: "smooth" });
+});

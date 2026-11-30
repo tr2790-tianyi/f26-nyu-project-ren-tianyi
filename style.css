@@ -564,3 +564,10 @@ img {
     gap: var(--space-4);
   }
 }
+
+/* ===== STATE: hidden cards (Assignment 8) =====
+   script.js adds this class to projects that take longer than the time the user picked.
+   It's at the very end of the file so it wins over .project-card { display: flex; } */
+.is-hidden {
+  display: none;
+}
