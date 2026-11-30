@@ -1,4 +1,22 @@
-/* === RESET === */
+/* LAYOUT PLAN (Assignment 7)
+   Page shell: <main class="page"> is a one-column grid with a 32px gap.
+   My mockup stacks full-width sections, so one column track is enough.
+
+   Two-dimensional (gridding these):
+   - hero        → text left, photo right on desktop (named areas)
+   - preferences → three questions in a row, materials + button below (named areas)
+   - matches     → project cards, auto-fit (1 column on phones, 3 on desktop)
+   - guide       → photo left, heading + details right, steps full width below (named areas)
+   - inspiration → two idea cards side by side, auto-fit
+
+   One-dimensional (Flexbox):
+   - header/nav  → logo left, links right
+   - project card → badges in a row, button pinned to the bottom
+   - footer      → brand left, links right
+
+   Fine as normal flow (leaving alone):
+   - text inside the hero, the cards and the materials card
+*//* === RESET === */
 *,
 *::before,
 *::after {
@@ -26,7 +44,12 @@
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
+  --space-5: 40px;
   --space-6: 48px;
+  --space-8: 64px;
+
+  /* Page margin: 16px on phones (changed to 40px in the 768px media query) */
+  --page-margin: 16px;
 
   /* Corner radius */
   --radius-input: 8px;
@@ -44,7 +67,7 @@ body {
 }
 
 h1 {
-  font-size: 40px;   /* H1 Mobile. Desktop (56px) comes later with media queries */
+  font-size: 40px;   /* H1 Mobile; 56px on desktop (see 1024px media query) */
   line-height: 56px;
   font-weight: 700;
   margin-bottom: var(--space-2);
@@ -73,10 +96,16 @@ h4 {
 
 p {
   margin-bottom: var(--space-2);
+  max-width: 65ch; /* keep lines readable (about 65 characters) */
 }
 
 a {
   color: var(--color-text);
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 /* Small uppercase label above headings, e.g. "01 / YOUR PREFERENCES" */
@@ -86,74 +115,6 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   margin-bottom: var(--space-1);
-}
-
-/* ===== HEADER + NAV ===== */
-.site-header {
-  padding: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.logo {
-  font-size: 28px;
-  line-height: 40px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* Put nav links side by side without Flexbox */
-.site-header nav ul,
-.site-footer nav ul {
-  list-style: none;
-  padding: 0;
-}
-
-.site-header nav li,
-.site-footer nav li {
-  display: inline-block;
-  margin-right: var(--space-3);
-  padding: 12px 0; /* 12 + 24 line-height + 12 = 48px tap target */
-}
-
-/* ===== SECTIONS (visible boundaries) ===== */
-main section {
-  padding: var(--space-6) var(--space-2);
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.preferences {
-  background-color: var(--color-surface);
-}
-
-/* ===== FORM ===== */
-.finder-form fieldset {
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-input);
-  padding: var(--space-2);
-  margin-bottom: var(--space-3);
-}
-
-.finder-form legend {
-  font-weight: 700;
-  padding: 0 var(--space-1);
-}
-
-.helper {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--color-border);
-  margin-bottom: var(--space-1);
-}
-
-/* Each option looks like a simple chip: 11 + 24 + 11 + 2px border = 48px tall */
-.finder-form label {
-  display: inline-block;
-  padding: 11px 16px;
-  margin: 0 var(--space-1) var(--space-1) 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-input);
-  background-color: var(--color-surface);
-  cursor: pointer;
 }
 
 /* ===== BUTTONS ===== */
@@ -183,20 +144,193 @@ main section {
   padding: 11px 23px;          /* 1px smaller to make room for the border */
 }
 
-/* ===== CARDS & PANELS ===== */
-.project-card,
-.materials-card,
-.idea-card {
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+/* ===== HEADER =====
+   header: flex, not grid — logo and links are one row (one-dimensional) */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--page-margin);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Phone: links sit on their own row under the logo, so they still work
+   until the Menu button gets JavaScript in a later week */
+.site-header nav {
+  width: 100%;
+}
+
+.site-header nav ul,
+.site-footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.site-header nav a,
+.site-footer nav a {
+  display: inline-block;
+  padding: 12px 0; /* 12 + 24 line-height + 12 = 48px tap target */
+}
+
+/* ===== PAGE SHELL =====
+   page: one-column grid — my mockup stacks full-width sections, so one track is enough;
+   the 32px gap replaces the divider lines I used in Assignment 5 */
+.page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-8);
+}
+
+.page > section {
+  padding: var(--space-3) var(--page-margin);
+}
+
+/* ===== HERO =====
+   hero: named areas — stacked on phones, text beside the photo on desktop (my A4 annotation) */
+.hero {
+  display: grid;
+  grid-template-areas:
+    "text"
+    "image";
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.hero-text {
+  grid-area: text;
+}
+
+.hero-image {
+  grid-area: image;
+  width: 100%;
+  aspect-ratio: 4 / 3;   /* keeps the photo's shape at any width */
+  object-fit: cover;     /* crop instead of stretching */
+  border-radius: var(--radius-card);
+}
+
+/* ===== 01 PREFERENCES =====
+   preferences: a white card inside the page margins, like the mockup */
+.preferences {
+  margin: 0 var(--page-margin);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-card);
-  padding: var(--space-2);
-  margin-bottom: var(--space-2);
+}
+
+.page > .preferences {
+  padding: var(--space-4) var(--space-2);
+}
+
+/* form: a one-column grid on phones (questions stacked);
+   desktop layout is in the 1024px media query */
+.finder-form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* No frame around each question anymore — the mockup doesn't have one */
+.finder-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.finder-form legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: var(--space-1);
+}
+
+.helper {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-border);
+  margin-bottom: var(--space-1);
+}
+
+/* Each option looks like a chip: 11 + 24 + 11 + 2px border = 48px tall */
+.finder-form label {
+  display: inline-block;
+  padding: 11px 16px;
+  margin: 0 var(--space-1) var(--space-1) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+/* Selected option: green fill + dark border, like the Figma chip */
+.finder-form label:has(input:checked) {
+  background-color: var(--color-soft);
+  border: 2px solid var(--color-text);
+  padding: 10px 15px; /* 1px less, so the thicker border doesn't change the size */
+}
+
+/* Keyboard users can see which option has focus */
+.finder-form label:has(input:focus-visible) {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.find-button {
+  justify-self: start;
+}
+
+/* ===== 02 MATCHES =====
+   project cards: auto-fit — equal repeating items, reflow on their own without a media query */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* card: flex column, so every button sits at the bottom even when text lengths differ */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+}
+
+.project-card .button {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 /* The card whose guide is shown below */
 .project-card.is-viewing {
   border: 2px solid var(--color-text);
+}
+
+/* badge row: flex — one or two badges side by side */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
 }
 
 .badge {
@@ -207,6 +341,7 @@ main section {
   line-height: 16px;
   font-weight: 700;
   text-transform: uppercase;
+  margin-bottom: 0;
 }
 
 .badge-ready {
@@ -226,34 +361,112 @@ main section {
   color: var(--color-border);
 }
 
+/* ===== 03 GUIDE =====
+   guide: named areas so the photo can move — phone: heading, photo, details, steps;
+   desktop: photo left, heading + details right, steps full width below */
+.guide {
+  display: grid;
+  grid-template-areas:
+    "heading"
+    "image"
+    "details"
+    "steps";
+  gap: var(--space-3);
+}
+
+.guide-heading {
+  grid-area: heading;
+}
+
+.guide-image {
+  grid-area: image;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.guide-details {
+  grid-area: details;
+}
+
 .back-link {
   display: inline-block;
+  padding: 12px 0; /* 48px tap target */
+  margin-bottom: var(--space-1);
+}
+
+.materials-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+}
+
+/* have / need lists: flex row that wraps — side by side when there's room */
+.material-lists {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
   margin-bottom: var(--space-2);
 }
 
-.guide ul {
+.material-lists > div {
+  flex: 1 1 200px;
+}
+
+.material-lists ul {
   list-style: disc;
   padding-left: var(--space-3);
-  margin-bottom: var(--space-2);
 }
 
 .steps-panel {
+  grid-area: steps;
   background-color: var(--color-soft);
   border-radius: var(--radius-panel);
   padding: var(--space-3);
-  margin-top: var(--space-3);
 }
 
 .steps-panel ol {
   list-style: decimal;
-  padding-left: var(--space-3);
+  list-style-position: inside;
+  padding-left: 0;
   margin-bottom: var(--space-3);
 }
 
-/* ===== FOOTER ===== */
+.steps-panel li {
+  padding-top: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-top: 1px solid var(--color-text);
+}
+
+/* ===== INSPIRATION =====
+   idea cards: auto-fit, same pattern as the project cards */
+.idea-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.idea-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-2);
+}
+
+/* ===== FOOTER =====
+   footer: flex — brand left, links right (wraps under each other on small screens) */
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-6) var(--page-margin);
   background-color: var(--color-soft);
-  padding: var(--space-4) var(--space-2);
 }
 
 .footer-logo {
@@ -263,42 +476,91 @@ main section {
   margin-bottom: var(--space-1);
 }
 
-/* ===== PAGE MARGINS =====
-   Mobile first: 16px on phones, 40px on tablets and desktops */
-:root {
-  --page-margin: 16px;
+.footer-brand p:last-child {
+  margin-bottom: 0;
 }
 
-.site-header,
-main section,
-.site-footer {
-  padding-left: var(--page-margin);
-  padding-right: var(--page-margin);
-}
 
-/* When the screen is at least 768px wide, use the desktop margin */
+/* =========================================================
+   BREAKPOINTS (mobile first: the rules above are the phone layout)
+   ========================================================= */
+
+/* Tablet and up: wider page margins */
 @media (min-width: 768px) {
   :root {
     --page-margin: 40px;
   }
+
+  .page > .preferences {
+    padding: var(--space-5);
+  }
 }
 
-/* ===== PROJECT LIST (cards created by script.js) =====
-   Grid: as many columns of at least 340px as fit.
-   Phone = 1 column, laptop/desktop = 2–3 columns. */
-.project-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-3);
-}
+/* Desktop: from my A4 annotations —
+   "stacked hero → side-by-side hero", "vertical filter groups → multi-column",
+   "stacked project details → image and information side by side" */
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 56px;   /* H1 Desktop */
+    line-height: 72px;
+  }
 
-/* The grid gap handles spacing now, so no extra margin under each card */
-.project-list .project-card {
-  margin-bottom: 0;
-}
+  /* Nav: links move up next to the logo; the Menu button isn't needed */
+  .menu-button {
+    display: none;
+  }
 
-/* Small gap between two badges on the same card */
-.project-card .badge {
-  margin-right: var(--space-1);
+  .site-header nav {
+    width: auto;
+  }
+
+  /* Hero: text left, photo right (photo a bit wider, like the mockup) */
+  .hero {
+    grid-template-areas: "text image";
+    grid-template-columns: 5fr 6fr;
+    gap: var(--space-6);
+  }
+
+  /* Form: three questions in a row, materials + button underneath */
+  .finder-form {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "time      budget    experience"
+      "materials materials submit";
+    column-gap: var(--space-3);
+  }
+
+  .q-time       { grid-area: time; }
+  .q-budget     { grid-area: budget; }
+  .q-experience { grid-area: experience; }
+  .q-materials  { grid-area: materials; }
+
+  .find-button {
+    grid-area: submit;
+    justify-self: end;
+    align-self: end;
+    margin-bottom: var(--space-1); /* lines up with the bottom row of chips */
+  }
+
+  /* Guide: photo left across two rows, steps full width below */
+  .guide {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "image heading"
+      "image details"
+      "steps steps";
+    column-gap: var(--space-6);
+  }
+
+  /* Steps: three columns inside the green panel */
+  .steps-panel {
+    padding: var(--space-6);
+  }
+
+  .steps-panel ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
 }

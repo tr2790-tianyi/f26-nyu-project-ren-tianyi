@@ -141,18 +141,23 @@ projects.forEach(function (project) {
     card.classList.add("is-viewing");
   }
 
+  // Badge row: <div class="badge-row"> holds one or two badges side by side
+  const badgeRow = document.createElement("div");
+  badgeRow.classList.add("badge-row");
+  card.appendChild(badgeRow);
+
   // Badge: <p class="badge badge-ready">Ready now</p>
   const badge = document.createElement("p");
   badge.classList.add("badge", materialInfo.badgeClass);
   badge.textContent = materialInfo.badgeText;
-  card.appendChild(badge);
+  badgeRow.appendChild(badge);
 
   // Extra tag for the card shown in the guide below
   if (isViewing) {
     const viewingTag = document.createElement("p");
     viewingTag.classList.add("badge", "badge-viewing");
     viewingTag.textContent = "Viewing below";
-    card.appendChild(viewingTag);
+    badgeRow.appendChild(viewingTag);
   }
 
   // Title: <h3>Colorful Beaded Bracelet</h3>
