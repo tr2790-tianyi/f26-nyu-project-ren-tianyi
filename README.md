@@ -9,6 +9,25 @@ CraftNow helps beginner and casual crafters find DIY projects that fit their rea
 
 Add a new entry at the top each week.
 
+### Week 9 
+
+**Render Plan**
+- **User story:** As a beginner crafter with limited time and money, I want to see only the projects that fit both my time and my budget today, so that I don't get excited about a project I can't afford or finish.
+- **State:** `maxMinutes` (starts at 60) and `maxBudget` (starts at 25), matching the options that are selected when the page loads.
+- **What changes it:** Clicking "Find My Projects" sets `maxMinutes` to the selected time (30, 60 or 120) and `maxBudget` to the selected budget (10, 25 or 50).
+- **What render() draws:** The project cards in the "Your matches" section, rebuilt from the `projects` array.
+- **The if inside the loop:** For each project, draw its card only if it takes `maxMinutes` or less AND costs `maxBudget` or less.
+- **What else render() works out:** The summary line, for example "Showing 6 of 10 projects · Up to 60 min · Up to $25".
+
+**What changed:**
+**Patching vs. rendering:**
+**What was hard, and what I tried:**
+**What happened when I tried to break it:**
+**What I learned or changed my mind about:**
+**Question for Joey:**
+**Next week's goal:**
+**AI use:**
+
 ### Week 8
 
 **State Plan**
