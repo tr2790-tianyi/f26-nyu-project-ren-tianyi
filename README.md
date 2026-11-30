@@ -1,10 +1,31 @@
 # CraftNow
 
-CraftNow helps beginner and casual crafters find DIY projects that fit their real life: how much time they have, their budget, their experience, and the materials they already own.
+CraftNow helps beginner and casual crafters find DIY projects that fit their real life: their time, budget, experience, and the materials they already own.
 
-## Mockups
+**Latest mockups:** https://www.figma.com/design/JVJ8EpvkllWxKOUqmRWJ4y
+**Live site:** Not published yet
 
-Latest hi-fi mockups (Figma): https://www.figma.com/design/JVJ8EpvkllWxKOUqmRWJ4y/Tianyi_Assignment4_Mockups?node-id=0-1&t=gqy8eDRvn6D1zGTa-1
+## Project Log
+Add a new entry at the top each week.
+
+### Week 8 
+
+**State Plan**
+- **User story:** As a beginner crafter with limited free time, I want to see only the projects that fit the time I have today, so that I don't start something I can't finish.
+- **What does the page remember?** The most time the user has right now, in minutes (`maxMinutes`).
+- **What does it start at?** 60, because "60 min" is the option that's selected when the page loads.
+- **What changes it?** Picking 30, 60 or 120 min and clicking "Find My Projects".
+- **What does the user see?** Projects that take longer disappear, the summary line updates (for example "4 projects · Up to 30 min"), and the page scrolls down to the results.
+- **What does the `if/else` decide?** For each project card: if the project takes `maxMinutes` or less, show it; otherwise, hide it.
+
+**What changed:**
+**What was hard, and what I tried:**
+**What happened when I tried to break it:**
+**What I learned or changed my mind about:**
+**Question for Joey:**
+**Next week's goal:**
+**AI use:**
+
 
 ## Audit Task List (page vs. mockup)
 
@@ -17,6 +38,27 @@ Latest hi-fi mockups (Figma): https://www.figma.com/design/JVJ8EpvkllWxKOUqmRWJ4
 - [ ] Make the Menu button open and close the nav with JavaScript
 
 ---
+
+---
+
+## Weekly Update – Assignment 7 (Layout with CSS Grid)
+
+### Key changes
+
+- Turned `<main>` into the page grid (`.page`): one column with a 32px gap, which replaced the divider lines between sections.
+- Gridded the hero, the preferences form, the project cards, the project guide and the inspiration cards. The hero, form and guide use `grid-template-areas`.
+- Used Flexbox for the nav, the footer, the badge row on each card, and to keep every card's button at the bottom.
+- Added two breakpoints: 768px for wider page margins, and 1024px for the desktop layout from my Assignment 4 annotations (side-by-side hero, multi-column filters, image and info side by side in the guide).
+- Added the hero, guide and inspiration photos, and made selected options look like the chips in my mockup.
+
+### Questions
+
+- On phones, I kept the nav links visible under the logo, because the Menu button doesn't work yet. Is that okay until we add JavaScript for the menu?
+
+### Next week
+
+- Make the Menu button open and close the nav.
+- Start connecting the preferences form to the project data, so the cards actually filter.
 
 ## Weekly Update – Week of Assignment 6
 
