@@ -262,3 +262,43 @@ main section {
   font-weight: 700;
   margin-bottom: var(--space-1);
 }
+
+/* ===== PAGE MARGINS =====
+   Mobile first: 16px on phones, 40px on tablets and desktops */
+:root {
+  --page-margin: 16px;
+}
+
+.site-header,
+main section,
+.site-footer {
+  padding-left: var(--page-margin);
+  padding-right: var(--page-margin);
+}
+
+/* When the screen is at least 768px wide, use the desktop margin */
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 40px;
+  }
+}
+
+/* ===== PROJECT LIST (cards created by script.js) =====
+   Grid: as many columns of at least 340px as fit.
+   Phone = 1 column, laptop/desktop = 2–3 columns. */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* The grid gap handles spacing now, so no extra margin under each card */
+.project-list .project-card {
+  margin-bottom: 0;
+}
+
+/* Small gap between two badges on the same card */
+.project-card .badge {
+  margin-right: var(--space-1);
+}

@@ -1,75 +1,60 @@
-## **Instructions**
+# CraftNow
 
-### **Step-by-Step: Getting Set Up**
+CraftNow helps beginner and casual crafters find DIY projects that fit their real life: how much time they have, their budget, their experience, and the materials they already own.
 
+## Mockups
 
-**1\. Click the green "Use this template" button**
+Latest hi-fi mockups (Figma): https://www.figma.com/design/JVJ8EpvkllWxKOUqmRWJ4y/Tianyi_Assignment4_Mockups?node-id=0-1&t=gqy8eDRvn6D1zGTa-1
+---
 
-This creates a brand new repository under your own GitHub account, pre-loaded with the starting files.
+## Weekly Update – Week of Assignment 6
 
-**2\. Name your repository**
+### Key changes
+- Added `script.js` and linked it at the bottom of `index.html`.
+- Replaced the three hardcoded project cards in the "Your matches" section with an empty container (`#project-list`). JavaScript now builds the cards from a data array.
+- Expanded the project list from 3 to 6 projects.
+- The project count in the filter summary ("6 projects · Up to 60 min…") now comes from the length of the array instead of being typed in.
+- Added a CSS grid for the card list: 1 column on a phone, 3 columns on a wide screen.
 
-Use this naming convention:
+### Challenges
+- [The hardest part this week was thinking through the overall page flow, especially the steps where users choose which craft project to make. I kept going back and forth on how much information people need on the project cards to pick one, and what should only show up later in the project guide. Turning the cards into data made me realize I need to be clearer about this flow before I add filtering next week.]
 
-`nyu-f26-lastname-firstname`
+### Questions
+- For now, each project's material status ("Ready now", "2 items missing") is written into the data. Later I want to calculate it from the materials the user checks in the form. Is it okay to keep it simple like this for this assignment?
 
-**3\. Click "Create repository from template"**
-
-GitHub copies the files and takes you to your new repo page.
-
-**4\. Click the green "Code" button → "Create Codespace"**
-
-**5\. Wait about 15 minutes while it boots up**
-
-This is normal. Codespaces is spinning up a virtual computer for you in the cloud, installing dependencies, and opening VS Code in your browser. Grab a sip of water while it loads.
-
-**6\. You're ready**
-
-When the browser tab opens to VS Code, open the `style.css` file in the file explorer on the left. The base styles are already written for you, and each rule has **STEP** comments showing where the grid properties go. That's your starting point — we'll type the grid code together in class, one step at a time.
+### Next week
+- Connect the preferences form to the data, so choosing time, budget, experience and materials actually filters the project list.
+- Show a friendly message when no projects match.
 
 ---
 
-## **GitHub Codespaces — A Brief Guide**
+## Assignment 6 – Dynamic Content with JavaScript
 
-### **What Is It?**
+### What data I'm displaying
+An array called `projects` in `script.js`. Each object is one DIY project with:
 
-Codespaces is a development environment that runs entirely in your browser. Instead of installing software on your own computer, you get a virtual computer in the cloud — pre-configured and ready to code — that you access through a web browser. Microsoft (which owns GitHub) hosts it.
+| Field | Example | Used for |
+|---|---|---|
+| `id` | `"pearl-phone-charm"` | Telling projects apart |
+| `title` | `"Pearl Phone Charm"` | Card heading |
+| `category` | `"Phone charms"` | Future filtering |
+| `timeMinutes` | `45` | "45 min" |
+| `estimatedCost` | `15` | "Est. $15" |
+| `difficulty` | `"Beginner"` | Experience level |
+| `materialStatus` | `"ready"`, `"missing"` or `"needs"` | Badge and material line |
+| `missingCount` | `2` | "2 items missing" |
+| `missingCost` | `6` | "Est. $6 more" |
 
-### **What It Saves Us From**
+Times and costs are sample estimates for this course project, not tested real data.
 
-Normally, getting a development environment set up requires installing and configuring a bunch of tools:
+### How the JavaScript builds the HTML
+1. `document.getElementById("project-list")` finds the empty container in `index.html`.
+2. `projects.forEach(...)` loops through every project.
+3. For each project, `document.createElement()` creates an `<article>` card, the badge, the `<h3>` title, two `<p>` lines and the "View Project" link.
+4. A helper function, `getMaterialInfo()`, uses `if` statements to pick the right badge text, badge color class and material line for each project.
+5. Text is set with `textContent`, and classes are added with `classList.add()`, so the cards reuse the CSS I already wrote for my Style Tile.
+6. `appendChild()` puts each part inside the card, and then puts the card inside the container.
+7. Finally, `projects.length` updates the project count in the summary line.
 
-* A code editor (VS Code)  
-* A terminal (command line)  
-* Git (version control)  
-* Node.js, Python, or whatever runtime the project needs  
-* Extensions, themes, settings
-
-Each one of these can break in unique ways depending on your operating system, your computer's permissions, or just bad luck. **Codespaces eliminates all of that.** You click one button and you're in a fully working environment. No "it works on my machine" problems.
-
-### **How It Works (High Level)**
-
-1. A project lives in a GitHub repository.  
-2. You click the green **Code** button and select **Open with Codespaces**.  
-3. GitHub spins up a lightweight virtual machine running Linux, installs the project's dependencies automatically, and opens a browser-based version of VS Code.  
-4. You code, save, and commit just like you would on your local machine.  
-5. When you're done, you stop the Codespace. Next time you come back, everything is exactly where you left it.
-
-The environment is defined by a file called `devcontainer.json` (or `.devcontainer/`) in the repository. It's like a recipe that tells GitHub "this project needs X, Y, and Z."
-
-### **The Catch: It's Slow to Start (And Why)**
-
-A cold start takes **1–3 minutes**. Here's why:
-
-* **A new virtual machine has to boot.** Codespaces isn't "running" until you open it. There's no always-on computer — one is created for you on demand. That means spinning up an OS from scratch.  
-* **Your dependencies install.** If the project requires packages or libraries, Codespaces runs the install process when it starts. This is the same `npm install` or `pip install` you'd run locally — it just happens automatically.  
-* **Extensions and settings sync.** VS Code loads your extensions, themes, and preferences from your GitHub account.
-
-**Once it's running, it's fast.** The delay is only on the first launch of the day (or after you've manually stopped the Codespace). If you keep it open between sessions, there's no wait.
-
-### **Tips**
-
-* **Don't close your Codespace mid-session.** Just leave the tab open. If you close it, stop the Codespace from the GitHub dashboard so it doesn't eat into your monthly usage hours.  
-* **Your work is saved automatically.** Even if the Codespace stops, the files are stored on GitHub. You won't lose anything.  
-* **You get a fixed number of free hours per month** through the GitHub Student Developer Pack. A cold start uses some of those hours just booting up, so it's worth keeping one Codespace alive while you're actively working.  
-* **If you need to work offline,** you can always install VS Code and Git locally instead but it does take some set up — Codespaces is a convenience, not a requirement.
+### Challenges
+- [Same as above, or anything specific to the JavaScript.]

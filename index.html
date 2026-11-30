@@ -101,41 +101,15 @@
         <p class="eyebrow">02 / Your matches</p>
         <h2>Projects that fit you.</h2>
         <p>
-          3 projects · Up to 60 min · Up to $25 · Beginner
+          <span id="project-count">0</span> projects · Up to 60 min · Up to $25 · Beginner
           <a href="#preferences">Edit preferences</a>
         </p>
         <p class="note">Projects you can start right away come first.</p>
 
-        <!-- PROJECT CARD 1 -->
-        <article class="project-card">
-          <!-- Project photo will go here later -->
-          <p class="badge badge-ready">Ready now</p>
-          <h3>Colorful Beaded Bracelet</h3>
-          <p>20 min · Est. $5 · First time</p>
-          <p class="material-status">You have everything · $0 more</p>
-          <a href="#guide" class="button button-secondary">View Project</a>
-        </article>
-
-        <!-- PROJECT CARD 2 (this is the one shown in the guide below) -->
-        <article class="project-card is-viewing">
-          <!-- Project photo will go here later -->
-          <p class="badge badge-missing">2 items missing</p>
-          <p class="badge badge-viewing">Viewing below</p>
-          <h3>Pearl Phone Charm</h3>
-          <p>45 min · Est. $15 · Beginner</p>
-          <p class="material-status">Missing 2 supplies · Est. $6 more</p>
-          <a href="#guide" class="button button-secondary">Viewing guide ↓</a>
-        </article>
-
-        <!-- PROJECT CARD 3 -->
-        <article class="project-card">
-          <!-- Project photo will go here later -->
-          <p class="badge badge-missing">Needs supplies</p>
-          <h3>Pixel Art Coaster</h3>
-          <p>30 min · Est. $12 · First time</p>
-          <p class="material-status">Needs all supplies · Est. $12</p>
-          <a href="#guide" class="button button-secondary">View Project</a>
-        </article>
+        <!-- PROJECT LIST: script.js creates one card per project and puts it in here -->
+        <div id="project-list" class="project-list">
+          <!-- JavaScript will populate this area -->
+        </div>
       </section>
 
       <!-- 03 PROJECT GUIDE SECTION -->
@@ -214,5 +188,7 @@
       </nav>
     </footer>
 
+    <!-- JavaScript: loaded last, so all the HTML above already exists when it runs -->
+    <script src="script.js"></script>
   </body>
 </html>
