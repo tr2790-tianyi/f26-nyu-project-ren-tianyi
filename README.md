@@ -6,11 +6,13 @@ CraftNow helps beginner and casual crafters find DIY projects that fit their rea
 **Live site:** Not published yet
 
 ## Project Log
+
 Add a new entry at the top each week.
 
-### Week 8 
+### Week 8
 
 **State Plan**
+
 - **User story:** As a beginner crafter with limited free time, I want to see only the projects that fit the time I have today, so that I don't start something I can't finish.
 - **What does the page remember?** The most time the user has right now, in minutes (`maxMinutes`).
 - **What does it start at?** 60, because "60 min" is the option that's selected when the page loads.
@@ -19,13 +21,32 @@ Add a new entry at the top each week.
 - **What does the `if/else` decide?** For each project card: if the project takes `maxMinutes` or less, show it; otherwise, hide it.
 
 **What changed:**
-**What was hard, and what I tried:**
-**What happened when I tried to break it:**
-**What I learned or changed my mind about:**
-**Question for Joey:**
-**Next week's goal:**
-**AI use:**
 
+- Added a `let maxMinutes` state variable and a click event on the "Find My Projects" button.
+- Each card now stores its time (`data-minutes`), and an `if/else` shows or hides it with an `.is-hidden` class.
+- The project count and the "Up to \_\_ min" text in the summary update from the state.
+- Added two longer projects (75 and 90 min) to the data, so choosing 120 min actually shows more.
+- Changed the button from `type="submit"` to `type="button"`, so clicking it doesn't reload the page.
+
+**What was hard, and what I tried:**
+The hardest part for me was editing the HTML and CSS, especially finding the right lines to change without breaking something else. A couple of times I saved my changes but the preview didn't update, so I wasn't sure if my code was wrong or if the page just hadn't refreshed. The Console also kept showing errors while I was working. I ended up redoing my edits several times, checking the Console after each try, until everything worked and the errors were gone.
+
+**What happened when I tried to break it:**
+
+- At the start: the page shows 6 projects and "Up to 60 min", which matches the starting value.
+- In normal use: 30 min shows 4 projects, 60 min shows 6, and 120 min shows all 8.
+- At the limit: clicking "Find My Projects" many times in a row doesn't add duplicate cards, because the cards are only built once and the button only shows or hides them.
+- Something I didn't plan for: if I pick 30 min, the Pearl Phone Charm card disappears, but its guide still shows below. I left it for now. The guide should probably follow whichever project the user picks.
+- Choosing a time without clicking the button doesn't change anything. I think that's okay, because my user flow is "set your constraints → Find My Projects".
+
+**What I learned or changed my mind about:**
+I learned to open the Console first whenever something doesn't work, because it tells me if the problem is in my script. I also learned that a hard refresh (Cmd + Shift + R) is sometimes needed before I can see my changes. And it finally clicked that changing a variable doesn't change the screen by itself. The page only updates when the code tells it to, like adding or removing a class.
+
+**Question for Joey:** Right now only the time question filters the projects. Is it okay to add budget, experience and materials one at a time over the next weeks, or should they all work together from the start?
+
+**Next week's goal:** Make the budget and experience options filter the projects too, and show a message when no projects match. Leftover from Assignment 7: make the Menu button open and close the nav on phones.
+
+**AI use:** I used Claude to help me plan the state and write the JavaScript. I choose the interaction and pasted the code in myself, fixed the problems that came up with its help, tested each case above in the browser, and checked the Console for errors.
 
 ## Audit Task List (page vs. mockup)
 
