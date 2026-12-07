@@ -39,17 +39,17 @@ Add a new entry at the top each week.
 
 Must-ship:
 
-- [ ] Publish the page on GitHub Pages
-- [ ] Work out each project's material status from the materials the user checks
-- [ ] Make "None yet" clear the other materials (user test, task 1)
-- [ ] "View Project" opens that project's guide (materials, extra cost, steps) (user test, task 2)
-- [ ] Show projects the user can start right away first
-- [ ] If the chosen project no longer fits, the guide switches to one that does
-- [ ] Make the Menu button open and close the nav on phones
-- [ ] Fix dead links in the nav, the footer and the inspiration cards
-- [ ] Make "Get Missing Materials" do something (open a shopping search for the missing items)
-- [ ] Replace the "Start Project" button, which doesn't do anything
-- [ ] If the user already has everything, the guide says so and hides "Get Missing Materials" (user test, task 2)
+- [x] Publish the page on GitHub Pages
+- [x] Work out each project's material status from the materials the user checks
+- [x] Make "None yet" clear the other materials (user test, task 1)
+- [x] "View Project" opens that project's guide (materials, extra cost, steps) (user test, task 2)
+- [x] Show projects the user can start right away first
+- [x] If the chosen project no longer fits, the guide switches to one that does
+- [x] Make the Menu button open and close the nav on phones
+- [x] Fix dead links in the nav, the footer and the inspiration cards
+- [x] Make "Get Missing Materials" do something (open a shopping search for the missing items)
+- [x] Replace the "Start Project" button, which doesn't do anything
+- [x] If the user already has everything, the guide says so and hides "Get Missing Materials" (user test, task 2)
 
 Nice to have:
 
