@@ -22,18 +22,19 @@
 
     <!-- HEADER + NAVIGATION -->
     <header class="site-header">
-      <a href="#" class="logo">CraftNow</a>
+      <a href="#hero" class="logo">CraftNow</a>
 
-      <!-- Mobile menu button. It doesn't do anything yet: JavaScript will open/close the nav later. -->
-      <button type="button" class="menu-button button button-secondary" aria-label="Open menu">Menu</button>
+      <!-- Mobile menu button: script.js opens and closes the nav (menuIsOpen state) -->
+      <button type="button" id="menu-button" class="menu-button button button-secondary"
+              aria-expanded="false" aria-controls="main-nav">Menu</button>
 
-      <nav aria-label="Main">
+      <!-- Every link jumps to a section on this page -->
+      <nav id="main-nav" aria-label="Main">
         <ul>
           <li><a href="#preferences">Find projects</a></li>
-          <!-- "#" = placeholder link, these pages don't exist yet -->
-          <li><a href="#">How it works</a></li>
-          <li><a href="#">Materials</a></li>
-          <li><a href="#">About</a></li>
+          <li><a href="#matches">Your matches</a></li>
+          <li><a href="#guide">Project guide</a></li>
+          <li><a href="#inspiration">Ideas</a></li>
         </ul>
       </nav>
     </header>
@@ -97,10 +98,10 @@
           </fieldset>
 
           <!-- Live count: render() updates it every time an option changes -->
-<div class="find-row">
-  <p id="match-preview" class="match-preview" aria-live="polite">6 projects match your choices</p>
-  <button type="button" id="find-button" class="button button-primary find-button">Find My Projects</button>
-</div>
+          <div class="find-row">
+            <p id="match-preview" class="match-preview" aria-live="polite">6 projects match your choices</p>
+            <button type="button" id="find-button" class="button button-primary find-button">Find My Projects</button>
+          </div>
         </form>
       </section>
 
@@ -120,20 +121,25 @@
         </div>
       </section>
 
-      <!-- 03 PROJECT GUIDE SECTION -->
+      <!-- 03 PROJECT GUIDE SECTION
+           render() fills this in from the project the user chose (selectedProjectId) -->
       <section class="guide" id="guide">
         <div class="guide-heading">
           <a href="#matches" class="back-link">← Back to matches</a>
           <p class="eyebrow">03 / Your project guide</p>
-          <h2>Pearl Phone Charm</h2>
+          <h2 id="guide-title">Pearl Phone Charm</h2>
         </div>
 
-        <img class="guide-image" src="assets/images/pearl-phone-charm.jpg"
+        <img id="guide-image" class="guide-image" src="assets/images/pearl-phone-charm.jpg"
              alt="A pearl phone charm with small gold beads and a white cord">
+        <!-- Shown instead of the photo for projects that don't have one yet -->
+        <div id="guide-image-placeholder" class="guide-image-placeholder" hidden>
+          <p>Photo coming soon</p>
+        </div>
 
         <div class="guide-details">
-          <p class="project-meta">45 min · Est. $15 · Beginner</p>
-          <p>A simple, wearable wrist charm for your phone. Choose your own bead colors and make it yours.</p>
+          <p id="guide-meta" class="project-meta">45 min · Est. $15 · Beginner</p>
+          <p id="guide-description">A simple, wearable wrist charm for your phone. Choose your own bead colors and make it yours.</p>
 
           <!-- MATERIALS CARD -->
           <div class="materials-card">
@@ -142,34 +148,35 @@
             <div class="material-lists">
               <div>
                 <h4>You already have</h4>
-                <ul>
+                <ul id="have-list">
                   <li>Beads</li>
                   <li>Cord</li>
                 </ul>
               </div>
               <div>
                 <h4>You still need</h4>
-                <ul>
+                <ul id="need-list">
                   <li>Phone strap connector</li>
                   <li>Jump rings</li>
                 </ul>
               </div>
             </div>
 
-            <p class="total">Est. $6 more for missing supplies</p>
-            <button type="button" class="button button-primary">Get Missing Materials</button>
+            <p id="materials-total" class="total">Est. $6 more for missing supplies</p>
+            <!-- Opens a shopping search for the missing items in a new tab -->
+            <a id="get-materials" class="button button-primary" href="#" target="_blank" rel="noopener">Get Missing Materials</a>
           </div>
         </div>
 
         <!-- STEPS PANEL -->
         <div class="steps-panel">
           <h3>Make it in 3 steps</h3>
-          <ol>
+          <ol id="steps-list">
             <li>Cut the cord to your desired length.</li>
             <li>Thread beads in your favorite color order.</li>
             <li>Secure the ends and attach the phone strap connector.</li>
           </ol>
-          <button type="button" class="button button-secondary">Start Project</button>
+          <a href="#matches" class="button button-secondary">Choose a Different Project</a>
         </div>
       </section>
 
@@ -184,7 +191,7 @@
                  alt="A bracelet made of pearls and pale green glass beads">
             <h3>Play with color</h3>
             <p>Try a different bead palette.</p>
-            <a href="#">See color ideas →</a>
+            <p class="badge badge-viewing">More color ideas coming soon</p>
           </article>
 
           <article class="idea-card">
@@ -192,7 +199,7 @@
                  alt="A strawberry and a daisy made from colorful fuse beads">
             <h3>Try pixel art</h3>
             <p>Explore a new craft technique.</p>
-            <a href="#">Browse pixel art projects →</a>
+            <p class="badge badge-viewing">Pixel art projects coming soon</p>
           </article>
         </div>
       </section>
@@ -207,9 +214,9 @@
       </div>
       <nav aria-label="Footer">
         <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#preferences">Explore Projects</a></li>
+          <li><a href="#preferences">Find projects</a></li>
+          <li><a href="#guide">Project guide</a></li>
+          <li><a href="#hero">Back to top</a></li>
         </ul>
       </nav>
     </footer>

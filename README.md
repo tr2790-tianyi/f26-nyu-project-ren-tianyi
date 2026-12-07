@@ -9,12 +9,13 @@ CraftNow helps beginner and casual crafters find DIY projects that fit their rea
 
 Add a new entry at the top each week.
 
-### Week 11 
+### Week 11
 
 **Main user story:** As a beginner or casual craft hobbyist, I want to understand which projects fit my current time, budget, experience, and available materials so that I can choose something I am realistically able to complete instead of becoming overwhelmed or giving up before I start.
 **Live page:** https://tr2790-tianyi.github.io/f26-nyu-project-ren-tianyi/
 
 **Main story audit (acceptance criteria)**
+
 1. I can set my time, budget, experience and materials before I see any projects. ✅
 2. I only see projects that fit my time, budget and experience, with a count. ✅
 3. Each project shows its time, cost, difficulty and whether I have the materials. ⚠️ Material status is fixed in the data and doesn't change when I check materials.
@@ -23,18 +24,26 @@ Add a new entry at the top each week.
 6. I can open a project and see what I have, what I still need, and the extra cost. ❌ The guide always shows the Pearl Phone Charm.
 
 **Test tasks**
+
 1. You have about 30 minutes and $10 tonight, and you've never made anything before. Find a project you could finish tonight.
 2. You already have beads and cord at home. Find a project you can start right now without buying anything.
 3. You want to make the Pearl Phone Charm. Find out what you still need to buy and about how much it will cost.
 
+**What my user test showed:** I asked one person who hadn't seen CraftNow to try my three test tasks on the live page while I watched without helping.
+
+- Task 1: They checked "None yet", but Beads and Cord stayed checked, so the form said they had beads and also had nothing. They expected "None yet" to clear the other options. I changed it so "None yet" unchecks the other materials, and picking a material unchecks "None yet".
+- Task 2: They found a project they already had everything for, but "View Project" took them to the Pearl Phone Charm guide, which told them to buy more supplies. That didn't match the "Ready now" badge on the card. Now "View Project" opens that project's own guide, and if they already have everything, it says so and hides "Get Missing Materials".
+- Task 3: They finished it without any problems. They suggested adding a search box to look up a specific craft. I decided not to add it this week (see Cut), but it's on my list for later.
+
 **Punch list**
 
 Must-ship:
+
 - [ ] Publish the page on GitHub Pages
 - [ ] Work out each project's material status from the materials the user checks
 - [ ] Make "None yet" clear the other materials (user test, task 1)
+- [ ] "View Project" opens that project's guide (materials, extra cost, steps) (user test, task 2)
 - [ ] Show projects the user can start right away first
- [ ] "View Project" opens that project's guide (materials, extra cost, steps) (user test, task 2)
 - [ ] If the chosen project no longer fits, the guide switches to one that does
 - [ ] Make the Menu button open and close the nav on phones
 - [ ] Fix dead links in the nav, the footer and the inspiration cards
@@ -43,14 +52,16 @@ Must-ship:
 - [ ] If the user already has everything, the guide says so and hides "Get Missing Materials" (user test, task 2)
 
 Nice to have:
+
 - [ ] Photos on the project cards and in every guide
 
 Cut:
+
 - A real shop or material kits: out of scope for this course. The prototype opens a shopping search instead.
 - Community sharing and creator posts: a supporting story. The inspiration cards stay as context, labeled "coming soon".
 - A search box (suggested in my user test): with 11 projects, the filters already narrow things down, and searching by name first would bring back the outcome-first flow my instructor steered me away from in Assignment 3. I'd add it once there are a lot more projects.
 
-### Week 10 
+### Week 10
 
 **Event Plan**
 

@@ -594,3 +594,49 @@ img {
     margin-bottom: var(--space-1); /* lines up with the bottom row of chips */
   }
 }
+
+/* ===== ASSIGNMENT 11: SHIP THE MAIN STORY ===== */
+
+/* Anything with the hidden attribute stays hidden,
+   even if another rule (like img { display: block; }) says otherwise */
+[hidden] {
+  display: none !important;
+}
+
+/* Phone menu: the nav is closed until the Menu button opens it (menuIsOpen in script.js) */
+.site-header nav {
+  display: none;
+}
+
+.site-header.menu-open nav {
+  display: block;
+}
+
+/* Guide: placeholder for projects that don't have a photo yet (same spot and shape as the photo) */
+.guide-image-placeholder {
+  grid-area: image;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-border-light);
+  border-radius: var(--radius-card);
+  color: var(--color-border);
+  font-weight: 700;
+}
+
+.guide-image-placeholder p {
+  margin-bottom: 0;
+}
+
+/* "Coming soon" labels in the inspiration cards are clearly not links */
+.idea-card .badge {
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: the nav is always visible next to the logo */
+  .site-header nav {
+    display: block;
+  }
+}
